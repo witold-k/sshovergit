@@ -37,11 +37,10 @@ cover-text:
 	cargo llvm-cov --all-features --workspace
 
 install:
-	cargo build --release
-	cargo clippy --release
-	cp {{target_dir}}/release/gitcache ~/bin
-	cp {{target_dir}}/release/gitsm2json ~/bin
-	cp {{target_dir}}/release/gitmodules2json ~/bin
+	cargo build --release --bins
+	cargo clippy --release --bins
+	install -Dm755 {{target_dir}}/release/gitssh ~/bin/gitssh
+	install -Dm755 {{target_dir}}/release/gitsshserver ~/bin/gitsshserver
 
 fix:
     RUST_BACKTRACE=1 aifix -l rust -t fix_code -f {{current_dir}} -f {{current_dir}}/..
@@ -56,3 +55,6 @@ clean-all:
 targetlist:
     rustup target list
 
+e2e:
+	cargo build --release --bins
+	sudo python3 tests/e2e.py {{target_dir}}/release/gitssh {{target_dir}}/release/gitsshserver

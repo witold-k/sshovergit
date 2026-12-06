@@ -2,5 +2,8 @@
 name = "sshovergit"
 version = "0.1.0"
 edition = "2024"
+autotests = false
+default-run = "gitssh"
 
 [dependencies]
+libc = "0.2"
